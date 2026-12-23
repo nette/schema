@@ -1,5 +1,8 @@
 # Nette Schema
 
+> [!WARNING]
+> Version 1.3 has reached its end of support. Please upgrade to the [latest version](https://github.com/nette/schema).
+
 [![Downloads this Month](https://img.shields.io/packagist/dm/nette/schema.svg)](https://packagist.org/packages/nette/schema)
 [![Coverage Status](https://coveralls.io/repos/github/nette/schema/badge.svg?branch=master)](https://coveralls.io/github/nette/schema?branch=master)
 [![Latest Stable Version](https://poser.pugx.org/nette/schema/v/stable)](https://github.com/nette/schema/releases)
