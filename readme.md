@@ -1,6 +1,9 @@
 Nette Schema
 ************
 
+> [!WARNING]
+> Version 1.1 has reached its end of support. Please upgrade to the [latest version](https://github.com/nette/schema).
+
 [![Downloads this Month](https://img.shields.io/packagist/dm/nette/schema.svg)](https://packagist.org/packages/nette/schema)
 [![Build Status](https://travis-ci.org/nette/schema.svg?branch=master)](https://travis-ci.org/nette/schema)
 [![Coverage Status](https://coveralls.io/repos/github/nette/schema/badge.svg?branch=master)](https://coveralls.io/github/nette/schema?branch=master)
