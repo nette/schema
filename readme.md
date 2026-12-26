@@ -459,6 +459,13 @@ Expect::string()->pattern('\d{9}');
 A pattern belongs to strings, just like `items()` belongs to arrays. Attach either of them to an element of a different kind and Schema raises a deprecation notice instead of silently ignoring the constraint (since version 1.4).
 
 
+Callback Signatures
+-------------------
+
+Use `Expect::signature()` to check a callback's declared parameter and return types without calling it.
+For example, `Expect::signature(fn(int $level): string => '')` accepts a callback that can take an integer and returns a string.
+
+
 Custom Assertions: assert()
 ---------------------------
 

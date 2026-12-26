@@ -73,6 +73,57 @@ final class Expect
 
 
 	/**
+	 * Accepts callbacks compatible with the parameter and return types of the given signature.
+	 * @phpstan-ignore missingType.callable (The prototype can have any signature and is never invoked.)
+	 */
+	public static function signature(\Closure $signature): Type
+	{
+		$expected = new \ReflectionFunction($signature);
+		$schema = new Type('callable');
+		return $schema->assert(
+			fn($value) => $value === null || $value instanceof DynamicParameter
+				|| (is_callable($value) && self::matchesSignature($expected, new \ReflectionFunction($value(...)))),
+			'callback signature',
+		);
+	}
+
+
+	private static function matchesSignature(\ReflectionFunction $expected, \ReflectionFunction $actual): bool
+	{
+		if (
+			$actual->getNumberOfRequiredParameters() > $expected->getNumberOfRequiredParameters()
+			|| ($expected->isVariadic() && !$actual->isVariadic())
+			|| ($expected->returnsReference() && !$actual->returnsReference())
+		) {
+			return false;
+		}
+
+		$params = $expected->getParameters();
+		$args = $actual->getParameters();
+		if ($expected->isVariadic()) {
+			$params = array_pad($params, count($args), $params[count($params) - 1]);
+		}
+		if ($actual->isVariadic()) {
+			$args = array_pad($args, count($params), $args[count($args) - 1]);
+		}
+		foreach ($params as $i => $param) {
+			if (!isset($args[$i]) || $args[$i]->isPassedByReference() !== $param->isPassedByReference()) {
+				return false;
+			}
+			$type = Nette\Utils\Type::fromReflection($args[$i]);
+			if ($type && !$type->allows((string) (Nette\Utils\Type::fromReflection($param) ?? 'mixed'))) {
+				return false;
+			}
+		}
+
+		$return = Nette\Utils\Type::fromReflection($expected);
+		return !$return
+			|| $return->getSingleName() === 'void'
+			|| $return->allows((string) (Nette\Utils\Type::fromReflection($actual) ?? 'mixed'));
+	}
+
+
+	/**
 	 * Creates a schema for a backed enum: a case or its backing value is accepted, the case is returned.
 	 * @param  class-string<\BackedEnum>  $enum
 	 */
